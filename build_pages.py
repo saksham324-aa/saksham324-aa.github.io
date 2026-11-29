@@ -2,7 +2,7 @@
 import pathlib
 
 HERE = pathlib.Path(__file__).parent
-V = "39"  # bump to bust the browser cache after changing css/js
+V = "40"  # bump to bust the browser cache after changing css/js
 
 REELS = [
     ("s1", "Margin Notes", "Talking-head reel", False),
@@ -13,9 +13,8 @@ REELS = [
     ("s6", "Orbit", "One seated shot", False),
 ]
 
-LATEST = [  # 2026-11-25: the newest edits, newest first (the Wolves International / Rishika trials stay off the site)
+LATEST = [  # 2026-11-25: the newest edits, newest first (the Wolves International / Rishika trials and the PR box void edit (removed 2026-11-30) stay off the site)
     ("l6", "Pick one niche?", "Glass UI, captions behind the head"),  # the user added it 2026-11-30 (Training trial - Off niche v2)
-    ("l2", "Free PR box, void edit", "One camera through a white void"),
     ("l3", "Brand deal payment delay", "Flowing full-screen graphics"),
     ("l5", "Free PR box", "Margin Notes, 69 seconds"),
     ("s5", "Brand deal payment", "Live Edit, 70% motion graphics"),  # the user added it 2026-11-25 (same clip as the Six styles card)
