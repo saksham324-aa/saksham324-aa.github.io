@@ -2,7 +2,7 @@
 import pathlib
 
 HERE = pathlib.Path(__file__).parent
-V = "40"  # bump to bust the browser cache after changing css/js
+V = "41"  # bump to bust the browser cache after changing css/js
 
 REELS = [
     ("s1", "Margin Notes", "Talking-head reel", False),
@@ -85,20 +85,18 @@ BODY = f"""
   <div class="same" id="same">
     <div class="same-stage">
       <div class="same-text">
-        <h2>Three edits.</h2>
+        <h2>Two edits.</h2>
         <p class="quote" id="sameQuote">“Toh aakhir ye 90 din tak hamara paisa ghoom kahan raha?”</p>
         <p class="note" id="sameNote">Your face carries it, and a clean card explains the money.</p>
       </div>
       <div class="same-frame">
         <video data-k="margin" src="media/same-margin.mp4" poster="media/same-margin.jpg" muted playsinline preload="none" aria-label="The line edited as Margin Notes"></video>
         <video data-k="live" src="media/same-live.mp4" poster="media/same-live.jpg" muted playsinline preload="none" aria-label="The line edited as Live Edit"></video>
-        <video data-k="still" src="media/same-still.mp4" poster="media/same-still.jpg" muted playsinline preload="none" aria-label="A bank-fraud reel edited as Still Life"></video>
         {sound_btn("sound")}
       </div>
       <div class="pick" role="group" aria-label="Choose an edit">
         <button type="button" data-k="margin" aria-pressed="true">Margin Notes</button>
         <button type="button" data-k="live" aria-pressed="false">Live Edit</button>
-        <button type="button" data-k="still" aria-pressed="false">Still Life</button>
       </div>
     </div>
   </div>

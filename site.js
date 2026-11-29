@@ -102,21 +102,19 @@ $$('[data-play]').forEach(b => b.addEventListener('click', () => {
 dlg.addEventListener('close', () => { pv.pause(); pv.removeAttribute('src'); pv.load(); });
 dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
 
-/* the same line, three edits: a hard cut between edits at the same second */
+/* the same line, two edits (the Still Life OTP reel was removed 2026-11-30): a hard cut between edits at the same second */
 (() => {
   const same = $('#same');
   const NOTES = {
     margin: 'Your face carries it, and a clean card explains the money.',
     live: 'Motion graphics act out the line while you explain it.',
-    still: 'No camera at all. Just the voice and a world built around it.',
   };
-  const QUOTES = {  // Margin Notes and Live Edit share Sunny's line; Still Life is the bank-fraud reel
+  const QUOTES = {  // Margin Notes and Live Edit share Sunny's line
     margin: '“Toh aakhir ye 90 din tak hamara paisa ghoom kahan raha?”',
     live: '“Toh aakhir ye 90 din tak hamara paisa ghoom kahan raha?”',
-    still: '“Bas ek OTP, aur aapka poora account khaali.”',
   };
   const vids = $$('.same-frame video'), btns = $$('.pick button'), note = $('#sameNote'), quote = $('#sameQuote'), sound = $('#sound');
-  const keys = ['margin', 'live', 'still'];
+  const keys = ['margin', 'live'];
   let k = 'margin', muted = true, visible = false;
   const cur = () => vids.find(v => v.dataset.k === k);
   vids[0].classList.add('on');
@@ -151,6 +149,6 @@ dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
   if (!calm) addEventListener('scroll', () => {
     const r = same.getBoundingClientRect(), run = r.height - innerHeight;
     if (r.top > 0 || r.bottom < innerHeight) return;
-    go(keys[Math.min(2, Math.floor(-r.top / run * 3))]);
+    go(keys[Math.min(keys.length - 1, Math.floor(-r.top / run * keys.length))]);
   }, { passive: true });
 })();
