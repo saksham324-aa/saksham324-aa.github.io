@@ -161,5 +161,15 @@ dialog video{max-height:calc(100svh - 72px);max-width:100vw;background:#000}
   #fresh h2{align-self:stretch;text-align:center}
   #fresh .track{width:100%;justify-content:center}
   #fresh .track>.reel{margin:0}
-  #fresh .reel video{height:min(64svh,600px,calc((100vw - 2 * var(--edge) - 3 * 20px) / 4 * 16 / 9))}
+  #fresh .reel video{height:min(64svh,600px,calc((100vw - 2 * var(--edge) - 4 * 20px) / 4.03))}
+  #fresh .reel.wide video{width:auto}
+  #fresh .reel-cap{width:0;min-width:100%}
+}
+/* 2026-12-18: the wide Google Flow film shares the row; on laptop widths the narrow cards keep only the speaker icon */
+@media (min-width:901px) and (max-width:1700px){
+  #fresh .reel:not(.wide) .sound-pill>span{display:none}
+  #fresh .reel:not(.wide) .sound-pill{padding:0 11px}
+}
+@media (max-width:900px){
+  #fresh .reel.wide video{width:86vw;height:auto}
 }

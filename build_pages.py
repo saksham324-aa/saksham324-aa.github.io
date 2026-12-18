@@ -2,7 +2,7 @@
 import pathlib
 
 HERE = pathlib.Path(__file__).parent
-V = "41"  # bump to bust the browser cache after changing css/js
+V = "42"  # bump to bust the browser cache after changing css/js
 
 REELS = [
     ("s1", "Margin Notes", "Talking-head reel", False),
@@ -14,6 +14,7 @@ REELS = [
 ]
 
 LATEST = [  # 2026-11-25: the newest edits, newest first (the Wolves International / Rishika trials and the PR box void edit (removed 2026-11-30) stay off the site)
+    ("l7", "Karan: The Rise of a Legend", "AI film, made in Google Flow", True),  # the user added it 2026-12-18 (karan-legend full film, Mixkit score)
     ("l6", "Pick one niche?", "Glass UI, captions behind the head"),  # the user added it 2026-11-30 (Training trial - Off niche v2)
     ("l3", "Brand deal payment delay", "Flowing full-screen graphics"),
     ("l5", "Free PR box", "Margin Notes, 69 seconds"),
@@ -44,7 +45,7 @@ def cards(items):
 
 
 reels = cards(REELS)
-latest = cards([(k, n, d, False) for k, n, d in LATEST])
+latest = cards([(t[0], t[1], t[2], t[3] if len(t) > 3 else False) for t in LATEST])
 
 BODY = f"""
 <section class="hook" id="hook">
